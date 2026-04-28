@@ -1,0 +1,159 @@
+---
+title: ''
+output:
+  html_document:
+    theme: flatly
+    mathjax: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+## Table 1: SAT Math Section Content Domains and Question Distribution
+### 44 Questions | 70 Minutes
+
+<table style="width:100%; border-collapse:collapse;">
+  <colgroup>
+    <col style="width:12%">
+    <col style="width:44%">
+    <col style="width:32%">
+    <col style="width:12%">
+  </colgroup>
+  <thead>
+    <tr style="background-color:#3d3d3d; color:white;">
+      <th style="padding:8px; border:1px solid #ccc;">Content Domain</th>
+      <th style="padding:8px; border:1px solid #ccc;">Domain Description</th>
+      <th style="padding:8px; border:1px solid #ccc;">Skill/Knowledge Testing Points</th>
+      <th style="padding:8px; border:1px solid #ccc; text-align:center;">Question Distribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Algebra</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will interpret, create, use, represent, and solve problems using linear representations and make connections between different representations of linear relationships.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Linear equations in 1 variable</li>
+          <li>Linear equations in 2 variables</li>
+          <li>Linear functions</li>
+          <li>Systems of 2 linear equations in 2 variables</li>
+          <li>Linear inequalities in 1 or 2 variables</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈35%<br>(15–16)</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Advanced Math</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will interpret, rewrite, fluently solve, make strategic use of structure, and create absolute value, quadratic, exponential, polynomial, rational, radical, and other nonlinear equations and make connections between different representations of a nonlinear relationship between two variables.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Equivalent expressions</li>
+          <li>Nonlinear equations in 1 variable and systems of equations in 2 variables</li>
+          <li>Nonlinear functions</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈35%<br>(15–16)</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Problem-Solving and Data Analysis</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Using quantitative reasoning, students will fluently solve problems using percentages, proportional relationships, ratios, rates, and units; analyze and interpret distributions of data; use various representations of data to find relative frequency, probabilities, and conditional probabilities; fit models to data and compare linear and exponential growth; and calculate, compare, and interpret mean, median, and range, compare distributions with the same and different standard deviation, understand basic study design, and interpret margin of error.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Ratios, rates, proportional relationships, and units</li>
+          <li>Percentages</li>
+          <li>One-variable data: distributions and measures of center and spread</li>
+          <li>Two-variable data: models and scatterplots</li>
+          <li>Probability and conditional probability</li>
+          <li>Inference from sample statistics and margin of error</li>
+          <li>Evaluating statistical claims: observational studies and experiments</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈15%<br>(6–7)</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Geometry and Trigonometry</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will solve problems associated with length, area, volume, and scale factors using geometric figures; determine congruence, similarity, and sufficiency using concepts and theorems about vertical angles, triangles, and parallel lines cut by a transversal; solve problems using the Pythagorean theorem, right triangle and unit circle trigonometry, and properties of special right triangles; and use properties and theorems relating to circles to solve problems.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Area and volume</li>
+          <li>Lines, angles, and triangles</li>
+          <li>Right triangles and trigonometry</li>
+          <li>Circles</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈15%<br>(6–7)</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Table 2. SAT Reading and Writing Section Content Domains and Question Distribution
+### 54 Questions | 64 Minutes
+
+<table style="width:100%; border-collapse:collapse;">
+  <colgroup>
+    <col style="width:12%">
+    <col style="width:44%">
+    <col style="width:32%">
+    <col style="width:12%">
+  </colgroup>
+  <thead>
+    <tr style="background-color:#3d3d3d; color:white;">
+      <th style="padding:8px; border:1px solid #ccc;">Content Domain</th>
+      <th style="padding:8px; border:1px solid #ccc;">Domain Description</th>
+      <th style="padding:8px; border:1px solid #ccc;">Skill/Knowledge Testing Points</th>
+      <th style="padding:8px; border:1px solid #ccc; text-align:center;">Question Distribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Information and Ideas</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will use comprehension, analysis, and reasoning skills and knowledge as well as what is stated and implied in texts (including in any accompanying informational graphics) to locate, interpret, evaluate, and integrate information and ideas.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Central Ideas and Details</li>
+          <li>Command of Evidence (Textual, Quantitative)</li>
+          <li>Inferences</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈26%<br>(14–15)</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Craft and Structure</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will use comprehension, vocabulary, analysis, synthesis, and reasoning skills and knowledge needed to use and determine the meaning of high-utility academic words and phrases in context, evaluate texts rhetorically, and make connections between multiple topically related texts.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Words in Context</li>
+          <li>Text Structure and Purpose</li>
+          <li>Cross-Text Connections</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈28%<br>(15–16)</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Expression of Ideas</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will use revision skills and knowledge to improve the effectiveness of written expression in accordance with specified rhetorical goals.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Rhetorical Synthesis</li>
+          <li>Transitions</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈20%<br>(10–11)</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;"><strong>Standard English Conventions</strong></td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">Students will use editing skills and knowledge to make texts conform to core conventions of Standard English sentence structure, usage, and punctuation.</td>
+      <td style="padding:8px; border:1px solid #ccc; vertical-align:top;">
+        <ul style="margin:0; padding-left:18px;">
+          <li>Boundaries</li>
+          <li>Form, Structure, and Sense</li>
+        </ul>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc; text-align:center; vertical-align:middle;">≈26%<br>(14–15)</td>
+    </tr>
+  </tbody>
+</table>

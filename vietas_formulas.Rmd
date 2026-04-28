@@ -1,0 +1,86 @@
+---
+title: ""
+output:
+  html_document:
+    theme: flatly
+    mathjax: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+**Vieta's Formulas (Quadratic)**
+
+For $ax^2 + bx + c = 0$ with roots $r_1$ and $r_2$:
+
+$$r_1 + r_2 = -\frac{b}{a}$$
+
+$$r_1 \cdot r_2 = \frac{c}{a}$$
+
+---
+
+If the polynomial is **monic** (leading coefficient = 1), i.e. $x^2 + bx + c = 0$, it simplifies to:
+
+$$r_1 + r_2 = -b$$
+
+$$r_1 \cdot r_2 = c$$
+
+---
+
+## Discriminant & Exactly One Real Solution
+
+For $ax^2 + bx + c = 0$, the discriminant is $\Delta = b^2 - 4ac$. Exactly one real solution occurs when $\Delta = 0$.
+
+**Example:** $4x^2 - px + w = -63$, where $p$ and $w$ are integer constants. The equation has exactly one real solution. Which is **NOT** a possible value of $w$?
+
+$$\text{A) } {-54} \qquad \text{B) } {-47} \qquad \text{C) } {-38} \qquad \text{D) } {-30}$$
+
+Rewrite in standard form: $4x^2 - px + (w + 63) = 0$.
+
+For exactly one real solution, $\Delta = 0$:
+
+$$(-p)^2 - 4(4)(w + 63) = 0 \implies p^2 = 16(w + 63)$$
+
+Since $p$ must be an integer, $16(w+63)$ must be a perfect square — which requires $(w + 63)$ to be a perfect square (including 0).
+
+```{r discriminant-example, echo=FALSE}
+w_choices <- c(-54, -47, -38, -30)
+for (w in w_choices) {
+  val <- w + 63
+  p_sq <- 16 * val
+  is_valid <- p_sq >= 0 && sqrt(p_sq) == floor(sqrt(p_sq))
+  cat(sprintf("w = %d: w+63 = %d, p^2 = %d => %s\n",
+              w, val, p_sq, ifelse(is_valid, "possible", "NOT possible")))
+}
+```
+
+The answer is **D) $-30$**: $w + 63 = 33$, and $16 \times 33 = 528$ is not a perfect square, so no integer $p$ exists.
+
+---
+
+## Practice Problems
+
+1. If $3x^2 + kx + 12 = 0$ has roots whose sum equals their product, find $k$.
+
+2. The roots of $x^2 - px + q = 0$ satisfy $r_1^2 + r_2^2 = 5$ and $r_1 r_2 = 2$. Find $p$.
+
+3. In the equation $\dfrac{2}{7}x^2 - 6x + \sqrt{7k+4}\,x + \sqrt{7k+4} = 0$, $k$ is a positive constant. The product of the solutions to the equation is 49. What is the value of $k$?
+
+```{r practice-solutions, echo=FALSE}
+# Problem 1: sum = product => -k/3 = 12/3 => k = -12
+k <- -(-12/3 * 3)
+cat("Problem 1: k =", -12, "\n")
+
+# Problem 2: (r1+r2)^2 - 2*r1r2 = 5, r1r2=2 => p^2 = 9 => p = 3
+p <- sqrt(5 + 2*2)
+cat("Problem 2: p =", p, "\n")
+
+# Problem 3: product of roots = c/a = sqrt(7k+4) / (2/7) = 7*sqrt(7k+4)/2 = 49
+# sqrt(7k+4) = 14 => 7k+4 = 196 => k = 192/7
+k3 <- (196 - 4) / 7
+cat("Problem 3: k =", k3, "\n")
+
+```
+
+---

@@ -1,0 +1,92 @@
+---
+title: "SAT Math Questions"
+output: pdf_document
+---
+
+# Question 1
+
+If $x \ne 0$, which of the following expressions is equivalent to
+
+$$\frac{\sqrt{25x^6y^{12}}}{x^4}$$
+
+A)  $5x^2y^6$
+
+B)  $5xy^6$
+
+C)  $5x^{-2}y^4$
+
+D)  $5x^{-1}y^6$
+
+# Question 2
+
+The number of trading cards in a collection increased from 5 to 40. What was the percent increase in the number of trading cards in this collection?
+
+A)  35%
+
+B)  87.5%
+
+C)  700%
+
+D)  800%
+
+# Question 3
+
+Which of the following is true about the values of $3^x$ and $3x + 1$ for $x > 0$?
+
+A)  For all $x > 0$, it is true that $3^x < 3x + 1$.
+
+B)  For all $x > 0$, it is true that $3^x > 3x + 1$.
+
+C)  There is a constant $c$ such that if $0 < x < c$, then $3^x < 3x + 1$, but if $x > c$, then $3^x > 3x + 1$.
+
+D)  There is a constant $c$ such that if $0 < x < c$, then $3^x > 3x + 1$, but if $x > c$, then $3^x < 3x + 1$.
+
+# Question 4
+
+$$f(x) = 15\left(\frac{1}{8}\right)^x$$
+
+If the given function $f$ is graphed in the $xy$-plane, where $y = f(x)$, what is the $y$-intercept of the graph?
+
+A)  $(0, 15)$
+
+B)  $(0, 1)$
+
+C)  $(0, 120)$
+
+D)  $(0, 8)$
+
+# Question 5
+
+$$4x^2 + 7x - 3 = 0$$
+
+What are the solutions to the given equation?
+
+A)  
+
+$$\frac{-7x \pm \sqrt{49 + 48}}{8}$$
+
+B)  
+
+$$\frac{-4x \pm \sqrt{49 + 48}}{8}$$
+
+C)  
+
+$$\frac{-7x \pm \sqrt{16 - 48}}{8}$$
+
+D)  
+
+$$\frac{-4x \pm \sqrt{16 - 48}}{8}$$
+
+# Question 6
+
+Which expression is equivalent to
+
+$$(x^2 + 7)^2 + (x - 3)(x + 3)$$
+
+A)  $x^4 + x^2 + 40$
+
+B)  $x^4 + 15x^2 + 40$
+
+C)  $x^4 + 15x^2 + 58$
+
+D)  $x^4 + x^2 + 58$

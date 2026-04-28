@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAT Prep Materials</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #1a5276;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      padding: 36px 32px;
+      width: 280px;
+      text-decoration: none;
+      color: inherit;
+      border-top: 5px solid #1a5276;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: #1a5276;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 64px;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SAT Prep Materials</h1>
+    <p>Lecture notes and practice questions</p>
+  </header>
+
+  <div class="grid">
+
+    <a class="card" href="Algebra_Formulas.html">
+      <div class="icon">&#x1D465;&#xB2;</div>
+      <h2>SAT Math</h2>
+      <p>Algebra formulas, practice questions, and vocabulary — linear equations through coordinate geometry.</p>
+    </a>
+
+    <a class="card" href="SAT_RW_lectures.html">
+      <div class="icon">&#x1F4D6;</div>
+      <h2>SAT Reading &amp; Writing</h2>
+      <p>Words in context, comma basics, and all about clauses.</p>
+    </a>
+
+  </div>
+
+  <footer>SAT Tutoring Center</footer>
+
+</body>
+</html>

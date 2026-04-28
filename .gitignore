@@ -1,0 +1,17 @@
+# RStudio user settings
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# LaTeX temp files
+*.aux
+*.log
+*.synctex.gz
+
+# Claude Code local settings
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db

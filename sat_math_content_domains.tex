@@ -1,0 +1,233 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+
+\subsection{Table 1: SAT Math Section Content Domains and Question
+Distribution}\label{table-1-sat-math-section-content-domains-and-question-distribution}
+
+Content Domain
+
+Domain Description
+
+Skill/Knowledge Testing Points
+
+Question Distribution
+
+Algebra
+
+Students will interpret, create, use, represent, and solve problems
+using linear representations and make connections between different
+representations of linear relationships.
+
+Linear equations in 1 variable
+
+Linear equations in 2 variables
+
+Linear functions
+
+Systems of 2 linear equations in 2 variables
+
+Linear inequalities in 1 or 2 variables
+
+≈35\%
+
+Advanced Math
+
+Students will interpret, rewrite, fluently solve, make strategic use of
+structure, and create absolute value, quadratic, exponential,
+polynomial, rational, radical, and other nonlinear equations and make
+connections between different representations of a nonlinear
+relationship between two variables.
+
+Equivalent expressions
+
+Nonlinear equations in 1 variable and systems of equations in 2
+variables
+
+Nonlinear functions
+
+≈35\%
+
+Problem-Solving and Data Analysis
+
+Using quantitative reasoning, students will fluently solve problems
+using percentages, proportional relationships, ratios, rates, and units;
+analyze and interpret distributions of data; use various representations
+of data to find relative frequency, probabilities, and conditional
+probabilities; fit models to data and compare linear and exponential
+growth; and calculate, compare, and interpret mean, median, and range,
+compare distributions with the same and different standard deviation,
+understand basic study design, and interpret margin of error.
+
+Ratios, rates, proportional relationships, and units
+
+Percentages
+
+One-variable data: distributions and measures of center and spread
+
+Two-variable data: models and scatterplots
+
+Probability and conditional probability
+
+Inference from sample statistics and margin of error
+
+Evaluating statistical claims: observational studies and experiments
+
+≈15\%
+
+Geometry and Trigonometry
+
+Students will solve problems associated with length, area, volume, and
+scale factors using geometric figures; determine congruence, similarity,
+and sufficiency using concepts and theorems about vertical angles,
+triangles, and parallel lines cut by a transversal; solve problems using
+the Pythagorean theorem, right triangle and unit circle trigonometry,
+and properties of special right triangles; and use properties and
+theorems relating to circles to solve problems.
+
+Area and volume
+
+Lines, angles, and triangles
+
+Right triangles and trigonometry
+
+Circles
+
+≈15\%
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Table 1. Reading and Writing Section Content Domains and
+Question
+Distribution}\label{table-1.-reading-and-writing-section-content-domains-and-question-distribution}
+
+Content Domain
+
+Domain Description
+
+Skill/Knowledge Testing Points
+
+Question Distribution
+
+Information and Ideas
+
+Students will use comprehension, analysis, and reasoning skills and
+knowledge as well as what is stated and implied in texts (including in
+any accompanying informational graphics) to locate, interpret, evaluate,
+and integrate information and ideas.
+
+Central Ideas and Details
+
+Command of Evidence (Textual, Quantitative)
+
+Inferences
+
+≈26\%
+
+Craft and Structure
+
+Students will use comprehension, vocabulary, analysis, synthesis, and
+reasoning skills and knowledge needed to use and determine the meaning
+of high-utility academic words and phrases in context, evaluate texts
+rhetorically, and make connections between multiple topically related
+texts.
+
+Words in Context
+
+Text Structure and Purpose
+
+Cross-Text Connections
+
+≈28\%
+
+Expression of Ideas
+
+Students will use revision skills and knowledge to improve the
+effectiveness of written expression in accordance with specified
+rhetorical goals.
+
+Rhetorical Synthesis
+
+Transitions
+
+≈20\%
+
+Standard English Conventions
+
+Students will use editing skills and knowledge to make texts conform to
+core conventions of Standard English sentence structure, usage, and
+punctuation.
+
+Boundaries
+
+Form, Structure, and Sense
+
+≈26\%
+
+\end{document}

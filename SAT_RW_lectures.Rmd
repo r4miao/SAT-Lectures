@@ -1,0 +1,895 @@
+---
+title: "SAT Prep: Words in Context, Comma Basics & All About Clauses"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    highlight: tango
+    css: null
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+```{=html}
+<style>
+body { font-family: Georgia, serif; font-size: 16px; line-height: 1.7; color: #222; }
+h1 { border-bottom: 3px solid #2c3e50; padding-bottom: 8px; color: #2c3e50; }
+h2 { border-bottom: 1px solid #aaa; padding-bottom: 4px; color: #34495e; margin-top: 2em; }
+h3 { color: #555; margin-top: 1.5em; }
+.example-box {
+  border: 1px solid #ccc;
+  border-left: 5px solid #2980b9;
+  background: #f4f8fc;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  border-radius: 4px;
+}
+.solution-box {
+  border: 1px solid #27ae60;
+  border-left: 5px solid #27ae60;
+  background: #f0faf4;
+  padding: 1em 1.5em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.strategy-box {
+  background: #fef9e7;
+  border: 1px solid #f0c040;
+  border-left: 5px solid #f0c040;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  border-radius: 4px;
+}
+.recap-box {
+  background: #f4f4f4;
+  border: 1px solid #bbb;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  border-radius: 4px;
+}
+.tag { font-style: italic; color: #777; font-size: 0.9em; }
+ol.answers { list-style-type: upper-alpha; }
+</style>
+```
+
+------------------------------------------------------------------------
+
+# Part 1: Words in Context
+
+<p class="tag">
+
+Tags: Craft and Structure • Words in Context
+
+</p>
+
+## Which word best fills the blank given the context?
+
+Every SAT begins with a handful of Words in Context questions.
+Typically, the question will present a sentence or two with **one word missing**.
+Your job is to find the best fit for the sentence out of the four words provided.
+We'll look at a few different types of Words in Context questions, including:
+
+- **Definition** – when we need to pick a word that matches a definition provided in the text
+- **Antonym/Contrast** – when we need to pick a word that contrasts with an idea or definition in the text
+- **Cause and Effect** – when we need to pick a word that provides a logical outcome for what's described in the text
+- **Words in Literature** – when we need to pick a word that matches the meaning of an underlined word in a piece of prose
+
+## Main Strategy
+
+::: strategy-box
+We'll get familiar with the nuances (details) of each question type, but first let's practice the main strategy we'll use for Words in Context questions:
+
+1.  *Read the text & look for logic clues*
+2.  *Plug in answer choices*
+3.  *Pick the best fit*
+:::
+
+------------------------------------------------------------------------
+
+## Question Types
+
+Words in Context questions follow **four general types**.
+Let's spend some time familiarizing ourselves with each, so that we can better spot the underlying logic.
+
+------------------------------------------------------------------------
+
+## Definition
+
+Definition type questions are the most common Word-in-Context questions.
+The text given either provides the definition or a clear example of the word needed.
+
+Here are some common logic clues to look out for:
+
+**1. Colon**
+
+The colon is one of the most common clues that let you know that you're dealing with a definition question.
+The rule for using colons is that the clause after the colon needs to explain the clause before the colon.
+So if the word blank is before the colon, look for clues after the colon to help determine which specific word is the best fit.
+
+**2. For example / to illustrate / such as**
+
+These words and phrases often set up an example that supports the definition of the missing word.
+Pick the answer choice that best matches the given example.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 2
+
+In 1972, Cornell University hosted an exhibition titled "The Civilization of Llhuros," which featured 150 objects from an "ancient" Iron Age civilization.
+The entire exhibit turned out to be \_\_\_\_\_\_\_\_: Cornell professor of art Norman Daly had crafted the objects and invented the story of Llhuros.
+
+**2. Which choice completes the text with the most logical and precise word or phrase?**
+
+<ol class="answers">
+
+<li>revolutionary</li>
+
+<li>impactful</li>
+
+<li>fabricated</li>
+
+<li>uninspired</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+## Antonym and Contrast
+
+Antonym and contrast questions typically give you the opposite definition and then a transition to show you that you're looking for the antonym.
+
+Here are some common logic clues to look out for:
+
+**1. Transitions and conjunctions**
+
+The best signal that you're dealing with an antonym or contrast question are words like *but, yet, however,* or *although.*
+
+**2. Words that show disappointment**
+
+Sometimes the plan or experiment does not go as planned.
+Keep an eye out for words like *unfortunately, regrettably, ironically,* or *discouragingly.*
+
+**3. Words that show surprise**
+
+While less negative than disappointment, the results of a study or experiment could surprise researchers.
+Words like *peculiarly, unexpectedly, inadvertently,* and *unusually* show that things didn't go as planned.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 3
+
+Hurricanes are one of the most destructive forces in nature, yet for all their damage, they may also provide benefits for coastal ecosystems.
+Lee Smee and Joseph Reustle studied how hurricanes in the Gulf of Mexico affected bays popular for fishing.
+Their conclusion was that the hiatus of fishing, caused by the hurricanes, \_\_\_\_\_\_ the local ecology.
+
+**3. Which choice completes the text with the most logical and precise word or phrase?**
+
+<ol class="answers">
+
+<li>rebuilt</li>
+
+<li>destroyed</li>
+
+<li>marginalized</li>
+
+<li>reorganized</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+## Cause and Effect
+
+Cause and effect questions ask you to follow the logic of events and pick a word that helps support the outcome presented.
+
+Here are some common logic clues to look out for:
+
+**1. Words that explain why something happened**
+
+Usage of words like *because, therefore, since,* and *accordingly* show events are related.
+
+**2. Words that show conclusion**
+
+Words and phrases like *resulted in, proved, confirmed,* and *ascertained* show that a conclusion has been reached.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 4
+
+Although found in a variety of foods including fruits, nuts, and tea, tannins are considered an antinutrient.
+Tannins bind with proteins in a way that renders them \_\_\_\_\_\_\_\_, and therefore nutritionally inert.
+
+**4. Which choice completes the text with the most logical and precise word or phrase?**
+
+<ol class="answers">
+
+<li>indigestible</li>
+
+<li>delectable</li>
+
+<li>irresistible</li>
+
+<li>potent</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+## Words in Literature
+
+Occasionally, a word in context question will use something from literature.
+These are easy to spot, as the test will tell you the author, title, and year of the text.
+Additionally, there will not be a blank in lieu of a word.
+Instead, you will have to determine a synonym for a word selected from the text.
+Even if the text is 100+ years old, the SAT won't pick a super obscure word.
+The word selected will be easy, although it may be used in a less common or figurative way.
+The key here, just like the other types, is to use context clues.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 5
+
+*The following text is from Jane Austen's 1818 novel* Persuasion.
+
+> A few years before, Anne Elliot had been a very pretty girl, but her bloom had vanished early; and as even in its height, her father had found little to admire in her, (so totally different were her delicate features and mild dark eyes from his own), there could be nothing in them, now that she was <u>faded</u> and thin, to excite his esteem.
+
+**5. As used in the text, what does the word "faded" most nearly mean?**
+
+<ol class="answers">
+
+<li>Detached</li>
+
+<li>Distant</li>
+
+<li>Pale</li>
+
+<li>Evaporated</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+# Part 2: Comma Basics
+
+<p class="tag">
+
+Tags: Standard English Conventions • Boundaries • Commas
+
+</p>
+
+## Use your ear to test comma placement
+
+Commas live where you can actually hear correct and incorrect comma placement!
+Read a sentence aloud and **exaggerate the pause** when you see a comma; if it still sounds right, then it's likely in the right spot!
+
+------------------------------------------------------------------------
+
+## Try It Out
+
+**Read the following sentences aloud.** Each time you come to a comma greatly exaggerate the pause before moving on.
+When there's no comma blaze ahead without stopping.
+Which one uses commas correctly?
+
+1.  Most students; **although**; **they mean well**; **overuse**; the comma.
+2.  Most students; although they mean well overuse the comma.
+3.  Most students; **although** they mean well,; overuse the comma.
+
+------------------------------------------------------------------------
+
+## Commas Separate Different Ideas
+
+Let's look at that third option to see *why* it sounds the best.
+Notice that we have **two separate ideas**, separated by commas.
+
+> **Most students**, although they mean well, **overuse the comma.**
+>
+> *Idea 1 — — — — — — Idea 2 — — — — — — Idea 1 (continued)*
+
+Commas allow us to put these two related ideas **in the same sentence**.
+Use your ear to test the comma in the example below.
+Then check to see if it's separating *two different ideas*.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 1
+
+Recent showings by two local artists \_\_\_\_\_\_\_\_ Raleigh's art scene is experiencing a renaissance.
+
+<ol class="answers">
+
+<li>suggest, that</li>
+
+<li>suggest, that,</li>
+
+<li>suggest that,</li>
+
+<li>suggest that</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+The comma after "suggest" sounds awkward because it breaks up a single idea: "that" is connected to "suggest." Try it without:
+
+**(D)** Recent showings by two local artists **suggest that** Raleigh's art scene is experiencing a renaissance.
+:::
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 2
+
+Few would dispute that New Orleans is the birthplace of jazz, but some musicologists suggest \_\_\_\_\_\_ active in Philadelphia in the 1820s, may have laid the foundation of many of jazz's iconic flourishes and improvisations.
+
+<ol class="answers">
+
+<li>that Francis "Frank" Johnson, a horn player</li>
+
+<li>that, Francis "Frank" Johnson a horn player</li>
+
+<li>that Francis "Frank" Johnson a horn player,</li>
+
+<li>that, Francis "Frank" Johnson, a horn player,</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+## Try Removing a Clause Separated by Commas
+
+A clause separated by commas on both ends should be **nonessential** to the sentence.
+If you **slip out the clause**, the main idea should be intact!
+
+> Most students , although they mean well, overuse the comma.
+>
+> → **Most students overuse the comma.** ←
+>
+> *The main idea is intact!*
+
+------------------------------------------------------------------------
+
+## You Can Use Dashes Instead of Commas
+
+The SAT treats commas and dashes identically, so the same rules apply to both.
+But be careful!
+If you open with a comma, close with a comma.
+If you open with a dash, close with a dash!
+Never start with a comma and end with a dash, or vice-versa!
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 3
+
+My iPhone 23—a dear \_\_\_\_\_\_ out a third mortgage on my house despite our agreement that it would check with me before making any major transactions.
+
+<ol class="answers">
+
+<li>friend—and trusted companion took</li>
+
+<li>friend, and trusted companion—took</li>
+
+<li>friend and trusted companion, took</li>
+
+<li>friend and trusted companion—took</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 4
+
+A citrus blight from China, known as \_\_\_\_\_\_ has been spreading globally by tiny infected insects known as psyllids.
+In order to save Spain's citrus crop from this disease, the European Union has funded a taskforce to combat the blight.
+
+Which choice completes the text so that it conforms to the conventions of Standard English?
+
+<ol class="answers">
+
+<li>Huanglongbing, (HLB)</li>
+
+<li>Huanglongbing (HLB),</li>
+
+<li>Huanglongbing (HLB)</li>
+
+<li>Huanglongbing, (HLB),</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+## How to Spot Comma Basics Problems
+
+The giveaway is in the answer choices.
+You'll see the same sentence with commas (or dashes) changing position:
+
+- 
+
+  A)  a decent human and even better, Overwatch player
+
+- 
+
+  B)  a decent human, and even better, Overwatch player
+
+- 
+
+  C)  a decent human, and even better Overwatch player,
+
+- 
+
+  D)  a decent human, and even better Overwatch player
+
+------------------------------------------------------------------------
+
+::: recap-box
+## Recapping Comma Basics
+
+1.  **Exaggerate the pause** when you see a comma.
+2.  Commas are used to **separate ideas**.
+3.  Nonessential phrases, like appositives, can be **slipped out without harm**.
+4.  **Dashes function like commas**.
+:::
+
+------------------------------------------------------------------------
+
+## Practice Questions
+
+::: example-box
+**Question 10**
+
+While 20th-century urban planners often preferred to engineer water drainage into underground tunnels, more and more contemporary planners recognize that "daylighting"— converting \_\_\_\_\_\_ provide recreation for people and habitat for local flora and fauna.
+
+Which choice completes the text so that it conforms to the conventions of Standard English?
+
+<ol class="answers">
+
+<li>waterways into above-ground streams can</li>
+
+<li>waterways into above-ground streams—can</li>
+
+<li>waterways—into above-ground streams can</li>
+
+<li>waterways—into above-ground streams—can</li>
+
+</ol>
+:::
+
+::: example-box
+**Question 11**
+
+\_\_\_\_\_\_ rose to international stardom and fell from grace in the span of two years.
+Fabrice Morvan and Rob Pilatus, the infamous pair, were plucked from obscurity by producer and mastermind Frank Farian.
+In 1990, they were awarded the Grammy Award for Best New Artist only to return the trophy that same year after it was revealed Morvan and Pilatus had never sung on any of their recorded tracks.
+On stage they had been lip-syncing the whole time.
+
+Which choice completes the text so that it conforms to the conventions of Standard English?
+
+<ol class="answers">
+
+<li>German, pop-music, duo, Milli Vanilli,</li>
+
+<li>German, pop-music, duo Milli Vanilli,</li>
+
+<li>German pop-music duo, Milli Vanilli,</li>
+
+<li>German pop-music duo Milli Vanilli</li>
+
+</ol>
+:::
+
+------------------------------------------------------------------------
+
+# Part 3: All About Clauses
+
+<p class="tag">
+
+Tags: Standard English Conventions • Boundaries • Fragments • Run-Ons • Semicolons & Colons • Commas • Periods and Dashes
+
+</p>
+
+## An independent clause is a complete thought
+
+An independent clause can stand on its own (independently) as a complete thought.
+If you plop a period at the end of an independent clause, you have a sentence.
+For example:
+
+> The pigs flew.
+
+**Pigs** is our subject, **flew** is our verb, and the clause is a complete thought.
+It gives a pretty clear picture of what's happening!
+How about this one:
+
+> Tina was surprised.
+
+Again, this independent clause can stand on its own as a sentence.
+It gives us a complete thought to imagine.
+
+------------------------------------------------------------------------
+
+## A dependent clause is an incomplete thought
+
+A **dependent** clause *cannot* stand on its own.
+Take a look:
+
+> Since the pigs flew...
+
+...then what?
+What happened next?
+This dependent clause sounds unfinished because it is an incomplete thought.
+We still have a subject: **pigs**.
+We still have a verb: **flew**.
+But "since" tells us that there's more to come.
+To make a complete sentence, we could attach it to an independent clause:
+
+> Since the pigs flew, I haven't looked at bacon the same.
+>
+> *dependent* — — — — — — — *independent*
+
+------------------------------------------------------------------------
+
+### Classify each clause
+
+Classify each clause as independent (I) or dependent (D):
+
+| Clause | Type |
+|-----------------------------------------|-------------------------------|
+| 1\. Sharonda, whose parents are both dentists | I / **D** |
+| 2\. The rain fell through the window | **I** / D |
+| 3\. Sweeping the dust under the rug | I / D |
+| 4\. Since my dog is amazing at performing tricks | I / D |
+| 5\. The train whistle wakes me up every night | I / D |
+| 6\. Jeffrey's amazing sculpting skills that had been kept secret for so long | I / D |
+| 7\. Running a marathon is almost impossible | I / D |
+| 8\. Unfortunately I got stuck in traffic | I / D |
+| 9\. When I got back from vacation | I / D |
+| 10\. Fragments, which are always incorrect | I / D |
+
+------------------------------------------------------------------------
+
+## A fragment is an incomplete sentence
+
+Because they're incomplete, fragments are like cliffhangers; they leave you hanging, waiting for the end of the thought.
+When you attach certain words to a clause, it suggests that the main information of the sentence is still to come.
+These words can single-handedly turn an otherwise complete thought into a supportive, dependent clause.
+They have many great uses, but on the SAT the words below are often **fragment makers**:
+
+| Common Fragment Makers |           |
+|------------------------|-----------|
+| which                  | since     |
+| when                   | if        |
+| who                    | and       |
+| that                   | -ing verb |
+
+To get rid of fragments, you usually need to **delete the fragment maker**.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 1
+
+John Cage's \_\_\_\_\_\_ powerfully influenced by the soundscape of modern life.
+
+<ol class="answers">
+
+<li>music, which was</li>
+
+<li>music, was</li>
+
+<li>music was</li>
+
+<li>music, and that was</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+Notice how it sounds like we still haven't heard the end of this sentence?
+We need an **independent clause** for this to be a complete sentence.
+Only one option gives us that:
+
+**(B)** John Cage's **music was** powerfully influenced by the soundscape of modern life.
+
+Choices A, C, and D all create fragments by separating the subject (*music*) from its verb (*was*) with an unnecessary comma.
+A and D also use common fragment-makers *which* and *and that*.
+:::
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 2
+
+Since art classes are central to cultivating creativity, art education \_\_\_\_\_\_ support.
+
+<ol class="answers">
+
+<li>deserving continuing</li>
+
+<li>that deserves continuing</li>
+
+<li>deserves continuing</li>
+
+<li>deserving continued</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+The word *since* makes the first clause **dependent**.
+It cannot stand on its own.
+It leaves us hanging:
+
+> (Since) art classes are central to cultivating creativity, *dependent clause*
+
+The first clause is locked in as dependent, so we need to make the second clause independent.
+The subject is "education," but we're missing a main verb.
+An *-ing* verb (fragment-maker *that*) are both out.
+Choice B adds the fragment-maker *that*, once again making this clause dependent.
+Only choice C gives us an unburdened independent clause:
+
+**(C)** Since art classes are central to cultivating creativity, art education **deserves** continuing support.
+:::
+
+------------------------------------------------------------------------
+
+## Semicolons separate independent clauses
+
+The semicolon separates **two independent clauses**.
+Authors sometimes choose to use a semicolon instead of a period when they want to show a *close connection* between two adjoining ideas.
+
+> Semicolons are great ; I use them all the time!
+>
+> *independent* ✓ *independent*
+
+You can check semicolons on the test by asking "Would a period work here?" If the answer is "no", then you cannot use a semicolon either.
+Because semicolons, like periods, are "full-stop" punctuation, they can **never** separate a dependent and an independent clause.
+
+> Since semicolons are great ; I use them all the time!
+>
+> *dependent* ✗ *independent*
+
+------------------------------------------------------------------------
+
+## Colons make introductions
+
+A colon must come after an **independent** clause, but it can introduce pretty much anything:
+
+**There was only one explanation:** aliens had replaced my parents with highly embarrassing body doubles.
+*Independent Clause*
+
+**Wilhelmina's travels were extensive:** trips to every major capital in Europe and Asia.
+*Dependent Clause*
+
+**I have three hobbies:** snorkeling, wombat training, and Thomas Edison impersonating.
+*List*
+
+------------------------------------------------------------------------
+
+## Commas join independent and dependent clauses
+
+Think of the comma as a little **piece of comma tape** attaching a weak dependent clause to a strong independent one.
+
+> Commas are very versatile, which makes them great.
+> *independent* — *dependent*
+
+> Ever since I got my own place, I've been independent.
+> *dependent* — *independent*
+
+------------------------------------------------------------------------
+
+## Commas CANNOT join two independent clauses
+
+The result is known as a **comma splice**.
+The tape just isn't strong enough!
+
+> Try not to overwork the comma, *independent* ✗ *independent*
+
+To fix a comma splice, your best bet is to **make one clause dependent, or change the punctuation.**
+
+> Try not to overwork the comma, **because** it can't do everything!
+> *independent* — *dependent*
+
+> Try not to overwork the comma**;** it can't do everything!
+> *independent* ; *independent*
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 3
+
+Students and teachers alike are happy with the language of the new Honor Code, \_\_\_\_\_\_ a set of rules or guidelines that prohibits cheating, among other offenses.
+
+<ol class="answers">
+
+<li>this is</li>
+
+<li>it is</li>
+
+<li>this was</li>
+
+<li>which is</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+That comma is separating two clauses, so let's make sure we're not dealing with a **comma splice**.
+
+> **Students and teachers** alike are happy with the language of the new Honor Code, *independent, complete thought*
+
+> **this** is a set of rules or guidelines that prohibits cheating, among other offenses.
+> *independent, complete thought*
+
+A comma can **never** separate two independent clauses.
+We don't have the option of changing the comma, so we need to make the second clause **dependent**.
+B and C replace "this is" with different subject/verb combinations, but leave the clause independent.
+Only **D** makes the clause dependent by adding **which**.
+
+**(D)** Students and teachers alike are happy with the language of the new Honor Code, **which is** a set of rules or guidelines that prohibits cheating, among other offenses.
+:::
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 4
+
+Stopping to smell the flowers and enjoy the \_\_\_\_\_\_ Little Red Riding Hood dawdled away the afternoon and left her grandmother in the lurch.
+
+<ol class="answers">
+
+<li>sunshine;</li>
+
+<li>sunshine:</li>
+
+<li>sunshine, and</li>
+
+<li>sunshine,</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+Let's check our clauses!
+
+> Stopping to smell the flowers and enjoy the sunshine; *dependent*
+
+> Little Red Riding Hood dawdled away the afternoon and left her grandmother in the lurch.
+> *independent*
+
+Semicolons can only separate two **independent** clauses, so A has to go.
+B replaces the semi with a colon, but colons can only follow independent clauses.
+C gives us a comma, which is perfect for separating dependent and independent clauses.
+However, the connector **and** is not logical here.
+**D** replaces the semicolon with a comma.
+Simple and correct!
+
+**(D)** Stopping to smell the flowers and enjoy the sunshine**,** Little Red Riding Hood dawdled away the afternoon and left her grandmother in the lurch.
+:::
+
+------------------------------------------------------------------------
+
+## Joining clauses with conjunctions and adverbs
+
+One way to connect two independent clauses is to create a **compound sentence** using a coordinating conjunction (and, but, yet, so, or) or a conjunctive adverb (however, furthermore, therefore).
+In many ways, choosing "but" or "however" to show contrast, or "and" or "furthermore" to show support are interchangeable, but they need different punctuation.
+
+When you use a **coordinating conjunction**, you first need a comma:
+
+> I studied all night for the quiz, **but** I focused on the wrong chapter.
+> *independent* — *independent*
+
+When you use a **conjunctive adverb** to connect two independent clauses, you must also use a semicolon:
+
+> I studied all night for the quiz**; however,** I focused on the wrong chapter.
+> *independent* — *independent*
+
+*Now here is where it can get sneaky.* Most of the time, the semicolon goes before the conjunctive adverb.
+But, sometimes, it needs to go after the adverb.
+Why?
+Because, a semicolon tapes two **complete thoughts** together.
+If the two sentences were to be split at the semicolon, the connecting adverb should stay with the thought it logically connects to.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 5
+
+Despite years of setbacks and missteps, I'm not ready to give up on the Miami Dolphins quite \_\_\_\_\_\_ fall I dress in aquamarine and orange and hope for a great season.
+
+<ol class="answers">
+
+<li>yet, however, every</li>
+
+<li>yet.
+However, every</li>
+
+<li>yet, However, every</li>
+
+<li>yet, however every</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+Many will head towards choice B, but that's not logical.
+"However" suggests a surprise or contrast, but dressing up and hoping for a great season follows logically from the previous thought:
+
+> "However" should attach to the first independent clause in order to keep the logical flow between the two ideas:
+
+> I still support the Dolphins; **However,** I hope for a great season...
+> I still support the Dolphins; **However,** I hope for a great season...
+
+**(C)** — "However" should attach to the first independent clause, but dressing up follows logically.
+Choice C keeps the logical flow.
+:::
+
+------------------------------------------------------------------------
+
+## Semicolons in Complex Lists
+
+Besides connecting two independent clauses, semicolons can be used in a complex list where the items in the list also contain commas.
+In this situation, the semicolon functions as a mega-comma, clearly denoting that the list is moving on to the next item.
+
+------------------------------------------------------------------------
+
+::: example-box
+### Example 6
+
+The annual seminar included an engaging discussion from panelists Dr. Kwak, a epidemiologist from Boston, Massachusetts; professor Cook, a medical historian from Birmingham, \_\_\_\_\_\_ Ms. Johnson, a veterinary assistant from Vancouver, British Columbia.
+
+<ol class="answers">
+
+<li>Alabama, and</li>
+
+<li>Alabama, and,</li>
+
+<li>Alabama and,</li>
+
+<li>Alabama, and</li>
+
+</ol>
+:::
+
+::: solution-box
+**Solution**
+
+Here we have a complex list with each person receiving an appositive describing their background.
+We need to be **parallel** in the list, making sure each appositive has the same **same structure**.
+The appositive after Dr. Kwak places a **semicolon** after Massachusetts, so we need a parallel choice that places a semicolon after Alabama.
+Choice A is the winner!
+:::
+
+------------------------------------------------------------------------
+
+*End of SAT Prep Notes*

@@ -1,0 +1,966 @@
+---
+title: "SAT Geometry Review"
+subtitle: "Angles, Triangles & Shapes"
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    transition: slide
+    background-transition: fade
+    controls: true
+    progress: true
+    center: true
+    width: 1280
+    height: 720
+    margin: 0.05
+    css: |
+      .reveal h2 { color: #f0c040; }
+      .reveal h3 { color: #f0c040; }
+      .rule-box {
+        background: #2a2a3e;
+        border: 2px solid #f0c040;
+        border-radius: 8px;
+        padding: 1em 1.5em;
+        margin: 0.5em auto;
+        max-width: 800px;
+        font-size: 1.1em;
+      }
+      .formula {
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #f0c040;
+        font-family: monospace;
+      }
+      .tip-box {
+        background: #1e3a1e;
+        border-left: 4px solid #4caf50;
+        padding: 0.6em 1em;
+        border-radius: 4px;
+        margin: 0.4em auto;
+        max-width: 800px;
+      }
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(ggplot2)
+library(patchwork)
+
+theme_geo <- function() {
+  theme_void() +
+    theme(
+      plot.background  = element_rect(fill = "#1a1a2e", color = NA),
+      panel.background = element_rect(fill = "#1a1a2e", color = NA),
+      plot.title = element_text(color = "#f0c040", size = 14,
+                                hjust = 0.5, face = "bold"),
+      text = element_text(color = "white")
+    )
+}
+```
+
+## 180° in a Straight Line
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r straight-line}
+angles     <- c(40, 35, 25, 50, 30)           # l, m, n, o, p — sum = 180
+labels     <- c("l°", "m°", "n°", "o°", "p°")
+cum_a      <- cumsum(c(0, angles))
+mid_a      <- (cum_a[-length(cum_a)] + cum_a[-1]) / 2
+
+df_rays <- data.frame(
+  x0 = 0, y0 = 0,
+  x1 = cos(cum_a[-length(cum_a)] * pi / 180) * 1.2,
+  y1 = sin(cum_a[-length(cum_a)] * pi / 180) * 1.2
+)
+df_lbl <- data.frame(
+  x     = cos(mid_a * pi / 180) * 0.75,
+  y     = sin(mid_a * pi / 180) * 0.75,
+  label = labels
+)
+arc_df <- do.call(rbind, lapply(seq_along(mid_a), function(i) {
+  s <- seq(cum_a[i], cum_a[i + 1], length.out = 30)
+  data.frame(x = cos(s * pi / 180) * 0.45,
+             y = sin(s * pi / 180) * 0.45,
+             group = i)
+}))
+
+ggplot() +
+  geom_segment(aes(x = -1.5, xend = 1.5, y = 0, yend = 0),
+               color = "white", linewidth = 1.2) +
+  geom_segment(data = df_rays,
+               aes(x = x0, y = y0, xend = x1, yend = y1),
+               color = "#f0c040", linewidth = 1,
+               arrow = arrow(length = unit(0.15, "cm"))) +
+  geom_path(data = arc_df, aes(x, y, group = group),
+            color = "gray70", linewidth = 0.5) +
+  geom_text(data = df_lbl, aes(x, y, label = label),
+            color = "white", size = 4.5) +
+  annotate("text", x = 0, y = -0.25, label = "180°",
+           color = "#f0c040", size = 5, fontface = "bold") +
+  coord_fixed(xlim = c(-1.6, 1.6), ylim = c(-0.5, 1.4)) +
+  theme_geo()
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box">
+**Key Rule**
+
+Any straight line = **180°**, no matter how many angles divide it:
+
+<span class="formula">l + m + n + o + p = 180°</span>
+</div>
+
+<div class="tip-box">
+💡 Works for *any* straight line — 2 angles or 10.
+</div>
+:::
+::::
+
+---
+
+## Vertical Angles Are Equal
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r vertical-angles}
+ggplot() +
+  geom_segment(aes(x = -1.2, y = -0.8, xend = 1.2, yend = 0.8),
+               color = "white", linewidth = 1.3,
+               arrow = arrow(ends = "both", length = unit(0.15, "cm"))) +
+  geom_segment(aes(x = -1.2, y = 0.8, xend = 1.2, yend = -0.8),
+               color = "#f0c040", linewidth = 1.3,
+               arrow = arrow(ends = "both", length = unit(0.15, "cm"))) +
+  annotate("text", x = -0.65, y =  0.15, label = "v°", color = "white",   size = 6) +
+  annotate("text", x =  0.65, y = -0.15, label = "r°", color = "white",   size = 6) +
+  annotate("text", x =  0.55, y =  0.25, label = "e°", color = "#f0c040", size = 6) +
+  annotate("text", x = -0.55, y = -0.25, label = "t°", color = "#f0c040", size = 6) +
+  coord_fixed(xlim = c(-1.5, 1.5), ylim = c(-1.1, 1.1)) +
+  theme_geo() +
+  labs(title = "Two intersecting lines → 4 angles")
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box">
+When two lines intersect, **opposite** angles (vertical angles) are **always equal**:
+
+<span class="formula">∠v = ∠r</span>
+
+<span class="formula">∠e = ∠t</span>
+
+Adjacent angles sum to **180°**.
+</div>
+:::
+::::
+
+---
+
+## Example 1 — Find ∠BAC
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r example1}
+ggplot() +
+  # line l (horizontal)
+  geom_segment(aes(x = -1.3, y = 0, xend = 1.3, yend = 0),
+               color = "white", linewidth = 1,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  # line m
+  geom_segment(aes(x = 0, y = 0, xend = -0.6, yend = 1.2),
+               color = "#7ecfff", linewidth = 1,
+               arrow = arrow(length = unit(0.12, "cm"))) +
+  # line n
+  geom_segment(aes(x = 0, y = 0, xend = 0.5, yend = 1.2),
+               color = "#7ecfff", linewidth = 1,
+               arrow = arrow(length = unit(0.12, "cm"))) +
+  # line AC (downward)
+  geom_segment(aes(x = 0, y = 0, xend = 0, yend = -1.1),
+               color = "#f0c040", linewidth = 1,
+               arrow = arrow(length = unit(0.12, "cm"))) +
+  annotate("point", x = 0,    y = 0,   size = 3,  color = "white") +
+  annotate("text",  x = 0.08, y = 0.1, label = "A", color = "white",   size = 5, fontface = "bold") +
+  annotate("text",  x = -0.55,y = 1.3, label = "m", color = "#7ecfff", size = 5) +
+  annotate("text",  x =  0.55,y = 1.3, label = "n", color = "#7ecfff", size = 5) +
+  annotate("text",  x =  0,   y = -1.3,label = "C", color = "#f0c040", size = 5) +
+  annotate("text",  x = -0.35,y =  0.55,label= "35°",color = "white",  size = 4.5) +
+  annotate("text",  x = -0.7, y =  0.05,label= "86°",color = "white",  size = 4.5) +
+  annotate("text",  x =  0.35,y = -0.3, label= "?",  color = "#f0c040",size = 6) +
+  annotate("point", x =  0.9, y =  0,   size = 3,  color = "white") +
+  annotate("text",  x =  0.98,y =  0.12,label = "B", color = "white",  size = 5, fontface = "bold") +
+  coord_fixed(xlim = c(-1.5, 1.5), ylim = c(-1.4, 1.5)) +
+  theme_geo()
+```
+:::
+::: {.column width="45%"}
+**Given:** Lines *l*, *m*, *n* meet at **A**. Angles 35° and 86° shown.
+
+**Find:** ∠BAC
+
+<div class="rule-box" style="font-size:0.95em;">
+All angles on a straight line = 180°:
+
+∠BAC = 180° − 86° − 35°
+
+<span class="formula">∠BAC = **59°**</span>
+
+✅ Answer: **C) 59°**
+</div>
+:::
+::::
+
+---
+
+## Parallel Lines Make Matching Angles
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r parallel-lines}
+ggplot() +
+  geom_segment(aes(x = -1.4, xend = 1.4, y =  0.7, yend =  0.7),
+               color = "#7ecfff", linewidth = 1.2,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  geom_segment(aes(x = -1.4, xend = 1.4, y = -0.7, yend = -0.7),
+               color = "#7ecfff", linewidth = 1.2,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  geom_segment(aes(x = -0.5, xend = 0.5, y =  1.4, yend = -1.4),
+               color = "white", linewidth = 1.2,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  annotate("text", x = -0.45, y =  0.9,  label = "Big",   color = "#f0c040", size = 5, fontface = "bold") +
+  annotate("text", x =  0.45, y =  0.5,  label = "Big",   color = "#f0c040", size = 5, fontface = "bold") +
+  annotate("text", x = -0.15, y =  0.55, label = "small", color = "#aaffaa", size = 4) +
+  annotate("text", x =  0.1,  y = -0.5,  label = "small", color = "#aaffaa", size = 4) +
+  coord_fixed(xlim = c(-1.6, 1.6), ylim = c(-1.6, 1.6)) +
+  theme_geo() +
+  labs(title = "Transversal crossing two parallel lines")
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box">
+A **transversal** crossing parallel lines creates **matching sets**:
+
+- 4 **Big** angles — all equal
+- 4 **small** angles — all equal
+- Big + small = **180°**
+</div>
+
+<div class="tip-box">
+💡 Parallel lines are marked with arrows (→→). Use Big/small to find any missing angle.
+</div>
+:::
+::::
+
+---
+
+## Example 2 — Find y (Parallel Lines)
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r example2}
+ggplot() +
+  geom_segment(aes(x = -1.4, xend = 1.4, y =  0.6, yend =  0.6),
+               color = "#7ecfff", linewidth = 1.2,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  geom_segment(aes(x = -1.4, xend = 1.4, y = -0.6, yend = -0.6),
+               color = "#7ecfff", linewidth = 1.2,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  geom_segment(aes(x = -0.6, xend = 0.6, y =  1.3, yend = -1.3),
+               color = "white", linewidth = 1.2,
+               arrow = arrow(ends = "both", length = unit(0.12, "cm"))) +
+  annotate("text", x = -0.5, y =  0.85, label = "x°",      color = "white",   size = 5) +
+  annotate("text", x =  0.3, y =  0.38, label = "(2x+3)°", color = "#f0c040", size = 4.5) +
+  annotate("text", x =  0.35,y = -0.38, label = "y°",      color = "#aaffaa", size = 5) +
+  annotate("text", x = -1.1, y =  0.72, label = "l",        color = "#7ecfff", size = 5) +
+  annotate("text", x = -1.1, y = -0.48, label = "m",        color = "#7ecfff", size = 5) +
+  coord_fixed(xlim = c(-1.6, 1.6), ylim = c(-1.5, 1.5)) +
+  theme_geo()
+```
+:::
+::: {.column width="45%"}
+**Given:** l ∥ m, angles x° and (2x+3)° at line *l*, y° at line *m*
+
+<div class="rule-box" style="font-size:0.92em;">
+**Step 1:** x and (2x+3) are on a straight line:
+
+x + (2x + 3) = 180 → x = **59**
+
+**Step 2:** y matches x (parallel lines, corresponding angles):
+
+<span class="formula">y = **59°**</span>
+
+✅ Answer: **B) 59**
+</div>
+:::
+::::
+
+---
+
+## 180° Inside Every Triangle
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r triangle-180}
+ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 1.8, 0.9),
+                                 y = c(0, 0,   1.5)),
+               aes(x, y), fill = NA, color = "white", linewidth = 1.3) +
+  annotate("text", x = 0.05, y = 0.18, label = "a°", color = "#f0c040", size = 5) +
+  annotate("text", x = 0.9,  y = 1.32, label = "b°", color = "#f0c040", size = 5) +
+  annotate("text", x = 1.65, y = 0.18, label = "c°", color = "#f0c040", size = 5) +
+  # exterior angle
+  geom_segment(aes(x = 1.8, xend = 2.5, y = 0, yend = 0),
+               color = "#aaffaa", linewidth = 1,
+               arrow = arrow(length = unit(0.12, "cm"))) +
+  annotate("text", x = 2.15, y = 0.18,  label = "d°",
+           color = "#aaffaa", size = 5) +
+  annotate("text", x = 0.9,  y = 0.55,
+           label = "a + b + c = 180°", color = "white", size = 4.5, fontface = "bold") +
+  annotate("text", x = 2.05, y = -0.22,
+           label = "c + d = 180°",    color = "#aaffaa", size = 4) +
+  coord_fixed(xlim = c(-0.3, 2.8), ylim = c(-0.4, 1.8)) +
+  theme_geo() +
+  labs(title = "Triangle interior angles always sum to 180°")
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box">
+**Triangle Rule:**
+
+<span class="formula">a + b + c = 180°</span>
+
+True for *any* triangle — skinny, wide, or right-angled.
+</div>
+
+<div class="rule-box" style="margin-top:0.6em;">
+**Exterior Angle:**
+
+<span class="formula">c + d = 180°</span>
+</div>
+:::
+::::
+
+---
+
+## Example 3 — Triangle with Right Angle
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r example3}
+ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 2.2, 2.2),
+                                 y = c(0, 0,   1.6)),
+               aes(x, y), fill = NA, color = "white", linewidth = 1.3) +
+  annotate("rect", xmin = 2.05, xmax = 2.2, ymin = 0, ymax = 0.15,
+           fill = NA, color = "white", linewidth = 0.7) +
+  annotate("text", x = 0.25, y = 0.2,  label = "x°",  color = "#f0c040", size = 5.5) +
+  annotate("text", x = 1.6,  y = 1.0,  label = "2x°", color = "#f0c040", size = 5.5) +
+  annotate("text", x = 2.5,  y = 0.18, label = "y°",  color = "#aaffaa", size = 5.5) +
+  geom_segment(aes(x = 2.2, xend = 3.0, y = 0, yend = 0),
+               color = "#aaffaa", linewidth = 1,
+               arrow = arrow(length = unit(0.12, "cm"))) +
+  coord_fixed(xlim = c(-0.3, 3.2), ylim = c(-0.3, 1.9)) +
+  theme_geo()
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box" style="font-size:0.92em;">
+**Step 1:** Interior angles sum to 180°:
+
+x + 2x + 90 = 180 → x = **30**
+
+**Step 2:** y is exterior to angle 2x:
+
+2x = 60°, so y = 180 − 60 = **120°**
+
+<span class="formula">y = **120°**</span>
+
+✅ Answer: **C) 120**
+</div>
+:::
+::::
+
+---
+
+## 360° Inside Every Quadrilateral
+
+```{r quadrilaterals, fig.width=11, fig.height=4.2}
+make_quad <- function(xs, ys, title_lbl, angle_lbl, apos) {
+  g <- ggplot() +
+    geom_polygon(data = data.frame(x = xs, y = ys), aes(x, y),
+                 fill = "#2a2a3e", color = "white", linewidth = 1.2) +
+    annotate("text", x = mean(xs), y = mean(ys),
+             label = "360°", color = "#f0c040", size = 5, fontface = "bold")
+  for (i in seq_along(angle_lbl))
+    g <- g + annotate("text", x = apos[[i]][1], y = apos[[i]][2],
+                      label = angle_lbl[i], color = "white", size = 3.8)
+  g + coord_fixed() + theme_geo() + labs(title = title_lbl)
+}
+
+p1 <- make_quad(c(0,2,2,0), c(0,0,1.4,1.4), "Rectangle",
+                c("90°","90°","90°","90°"),
+                list(c(0.25,0.22),c(1.75,0.22),c(1.75,1.18),c(0.25,1.18)))
+
+p2 <- make_quad(c(0.4,2.4,2,0), c(0,0,1.4,1.4), "Parallelogram",
+                c("a°","b°","a°","b°"),
+                list(c(0.6,0.22),c(2.1,0.22),c(1.85,1.18),c(0.3,1.18)))
+
+p3 <- make_quad(c(0.5,2.5,2.1,0.4), c(0,0,1.4,1.4), "Trapezoid",
+                c("a°","d°","c°","b°"),
+                list(c(0.65,0.22),c(2.25,0.22),c(1.9,1.18),c(0.55,1.18)))
+
+p1 + p2 + p3
+```
+
+<div class="rule-box" style="text-align:center; margin-top:0.3em;">
+Every 4-sided shape: <span class="formula">a + b + c + d = 360°</span>
+&nbsp;|&nbsp; Rectangle: all 90° &nbsp;|&nbsp; Parallelogram: opposite angles equal
+</div>
+
+---
+
+## Triangle Types: By Equal Sides
+
+```{r triangle-types, fig.width=11, fig.height=4.5}
+# --- Equilateral ---
+r  <- 1
+xs <- r * cos(c(90, 210, 330) * pi / 180)
+ys <- r * sin(c(90, 210, 330) * pi / 180)
+
+p1 <- ggplot() +
+  geom_polygon(data = data.frame(x = xs, y = ys), aes(x, y),
+               fill = NA, color = "#f0c040", linewidth = 1.5) +
+  annotate("text", x = xs[1],       y = ys[1] + 0.18,  label = "60°", color = "white", size = 5) +
+  annotate("text", x = xs[2] - 0.2, y = ys[2] - 0.1,  label = "60°", color = "white", size = 5) +
+  annotate("text", x = xs[3] + 0.2, y = ys[3] - 0.1,  label = "60°", color = "white", size = 5) +
+  annotate("text", x = mean(xs[1:2]) - 0.15, y = mean(ys[1:2]),       label = "|", color = "#7ecfff", size = 5, angle = 30) +
+  annotate("text", x = mean(xs[2:3]),          y = mean(ys[2:3])-0.1, label = "|", color = "#7ecfff", size = 5) +
+  annotate("text", x = mean(xs[c(1,3)]) + 0.15,y = mean(ys[c(1,3)]), label = "|", color = "#7ecfff", size = 5, angle = -30) +
+  coord_fixed(xlim = c(-1.4, 1.4), ylim = c(-1.4, 1.4)) +
+  theme_geo() + labs(title = "Equilateral\n3 equal sides & angles (60° each)")
+
+# --- Isosceles ---
+p2 <- ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 1.6, 0.8), y = c(0, 0, 1.8)), aes(x, y),
+               fill = NA, color = "#7ecfff", linewidth = 1.5) +
+  annotate("text", x = 0.12, y = 0.22, label = "α°", color = "white", size = 5) +
+  annotate("text", x = 1.48, y = 0.22, label = "α°", color = "white", size = 5) +
+  annotate("text", x = 0.8,  y = 1.6,  label = "β°", color = "white", size = 5) +
+  annotate("text", x = 0.35, y = 0.95, label = "||",  color = "#f0c040", size = 5, angle = 48) +
+  annotate("text", x = 1.25, y = 0.95, label = "||",  color = "#f0c040", size = 5, angle = -48) +
+  coord_fixed(xlim = c(-0.3, 2.0), ylim = c(-0.3, 2.1)) +
+  theme_geo() + labs(title = "Isosceles\n2 equal sides & base angles")
+
+# --- Scalene ---
+p3 <- ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 2, 1.2), y = c(0, 0, 1.5)), aes(x, y),
+               fill = NA, color = "#aaffaa", linewidth = 1.5) +
+  annotate("text", x = 0.2,  y = 0.2,  label = "a°", color = "white", size = 5) +
+  annotate("text", x = 1.8,  y = 0.2,  label = "b°", color = "white", size = 5) +
+  annotate("text", x = 1.25, y = 1.32, label = "c°", color = "white", size = 5) +
+  coord_fixed(xlim = c(-0.3, 2.4), ylim = c(-0.3, 1.8)) +
+  theme_geo() + labs(title = "Scalene\nNo equal sides or angles")
+
+p1 + p2 + p3
+```
+
+---
+
+## Angles & Opposite Sides Are Proportional
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r proportional-sides}
+ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 2.5, 0.4),
+                                 y = c(0, 0,   1.8)),
+               aes(x, y), fill = NA, color = "white", linewidth = 1.3) +
+  annotate("text", x = 0.1,  y = 0.3,  label = "small\nangle",   color = "#aaffaa", size = 3.8, hjust = 0) +
+  annotate("text", x = 0.42, y = 1.55, label = "largest\nangle", color = "#f0c040", size = 3.8) +
+  annotate("text", x = 2.25, y = 0.2,  label = "middle\nangle",  color = "#7ecfff", size = 3.8) +
+  annotate("text", x = 1.5,  y = -0.22,label = "← longest side →",color = "#f0c040", size = 4) +
+  annotate("text", x = -0.35,y = 0.9,  label = "largest\nside",  color = "#f0c040", size = 3.5, angle = 65) +
+  annotate("text", x = 1.55, y = 0.95, label = "middle\nside",   color = "#7ecfff", size = 3.5, angle = -38) +
+  coord_fixed(xlim = c(-0.8, 3.0), ylim = c(-0.5, 2.1)) +
+  theme_geo() +
+  labs(title = "Bigger angle → longer opposite side")
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box">
+- **Largest** angle ↔ **longest** side
+- **Smallest** angle ↔ **shortest** side
+- Equal angles → equal opposite sides
+</div>
+
+<div class="tip-box">
+💡 Rank sides just by ranking angles — no calculation needed.
+</div>
+:::
+::::
+
+---
+
+## Practice: Find x (Isosceles Triangle)
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r find-x-iso}
+ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 2, 1),
+                                 y = c(0, 0, 1.6)),
+               aes(x, y), fill = NA, color = "white", linewidth = 1.5) +
+  annotate("text", x = 0.45, y = 0.85, label = "|",  color = "#f0c040", size = 6, angle = 58) +
+  annotate("text", x = 1.55, y = 0.85, label = "|",  color = "#f0c040", size = 6, angle = -58) +
+  annotate("text", x = 0.15, y = 0.22, label = "x°", color = "#f0c040", size = 6) +
+  annotate("text", x = 1.85, y = 0.22, label = "a°", color = "white",   size = 6) +
+  annotate("text", x = 1.05, y = 1.42, label = "70°",color = "white",   size = 6) +
+  coord_fixed(xlim = c(-0.4, 2.5), ylim = c(-0.3, 1.9)) +
+  theme_geo()
+```
+:::
+::: {.column width="50%"}
+**Given:** Isosceles triangle, apex angle = 70°
+
+<div class="rule-box">
+Isosceles → two base angles are equal: x = a
+
+x + x + 70 = 180  
+2x = 110
+
+<span class="formula">x = **55°**</span>
+</div>
+:::
+::::
+
+---
+
+## The Pythagorean Theorem
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r pythagorean}
+ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 1.8, 0),
+                                 y = c(0, 0,   1.4)),
+               aes(x, y), fill = NA, color = "white", linewidth = 1.5) +
+  annotate("rect", xmin = 0, xmax = 0.17, ymin = 0, ymax = 0.17,
+           fill = NA, color = "white", linewidth = 0.8) +
+  annotate("text", x = -0.15, y =  0.7,  label = "a",           color = "#f0c040", size = 6, fontface = "bold") +
+  annotate("text", x =  0.9,  y = -0.18, label = "b",           color = "#f0c040", size = 6, fontface = "bold") +
+  annotate("text", x =  1.1,  y =  0.8,  label = "c",           color = "#7ecfff", size = 6, fontface = "bold") +
+  annotate("text", x =  0.9,  y =  0.55, label = "hypotenuse",  color = "#7ecfff", size = 3.8, angle = -38) +
+  coord_fixed(xlim = c(-0.4, 2.2), ylim = c(-0.4, 1.7)) +
+  theme_geo()
+```
+:::
+::: {.column width="50%"}
+<div class="rule-box">
+For **right triangles**:
+
+- **a, b** = legs (form the right angle)
+- **c** = hypotenuse (opposite the 90°)
+
+<span class="formula">a² + b² = c²</span>
+</div>
+
+<div class="tip-box">
+💡 The hypotenuse is **always** the longest side.
+</div>
+:::
+::::
+
+---
+
+## Special Right Triangles
+
+```{r special-triangles, fig.width=11, fig.height=4.2}
+# 3-4-5
+p1 <- ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 1.5, 0), y = c(0, 0, 2)),
+               aes(x, y), fill = NA, color = "white", linewidth = 1.3) +
+  annotate("rect", xmin = 0, xmax = 0.15, ymin = 0, ymax = 0.15,
+           fill = NA, color = "white", linewidth = 0.7) +
+  annotate("text", x = -0.18, y =  1.0, label = "4",  color = "#f0c040", size = 5, fontface = "bold") +
+  annotate("text", x =  0.75, y = -0.2, label = "3",  color = "#f0c040", size = 5, fontface = "bold") +
+  annotate("text", x =  0.95, y =  1.1, label = "5",  color = "#7ecfff", size = 5, fontface = "bold") +
+  coord_fixed(xlim = c(-0.5, 2), ylim = c(-0.5, 2.5)) +
+  theme_geo() + labs(title = "3–4–5 Family\n(also 6-8-10, 5-12-13 …)")
+
+# 45-45-90
+p2 <- ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 1.5, 0), y = c(0, 0, 1.5)),
+               aes(x, y), fill = NA, color = "#7ecfff", linewidth = 1.3) +
+  annotate("rect", xmin = 0, xmax = 0.15, ymin = 0, ymax = 0.15,
+           fill = NA, color = "white", linewidth = 0.7) +
+  annotate("text", x =  0.1, y =  0.3,  label = "45°",  color = "white",   size = 4.5) +
+  annotate("text", x =  1.3, y =  0.2,  label = "45°",  color = "white",   size = 4.5) +
+  annotate("text", x = -0.2, y =  0.75, label = "x",    color = "#f0c040", size = 5, fontface = "bold") +
+  annotate("text", x =  0.75,y = -0.2,  label = "x",    color = "#f0c040", size = 5, fontface = "bold") +
+  annotate("text", x =  0.95,y =  0.9,  label = "x√2",  color = "#7ecfff", size = 5, fontface = "bold") +
+  coord_fixed(xlim = c(-0.5, 2), ylim = c(-0.4, 2)) +
+  theme_geo() + labs(title = "45°–45°–90°\nSides: x, x, x√2")
+
+# 30-60-90
+p3 <- ggplot() +
+  geom_polygon(data = data.frame(x = c(0, 2, 0), y = c(0, 0, 1.15)),
+               aes(x, y), fill = NA, color = "#aaffaa", linewidth = 1.3) +
+  annotate("rect", xmin = 0, xmax = 0.15, ymin = 0, ymax = 0.15,
+           fill = NA, color = "white", linewidth = 0.7) +
+  annotate("text", x =  0.15,y =  0.25, label = "60°",  color = "white",   size = 4.5) +
+  annotate("text", x =  1.7, y =  0.18, label = "30°",  color = "white",   size = 4.5) +
+  annotate("text", x = -0.22,y =  0.57, label = "x√3",  color = "#f0c040", size = 4.5, fontface = "bold") +
+  annotate("text", x =  1.0, y = -0.2,  label = "2x",   color = "#7ecfff", size = 5,   fontface = "bold") +
+  annotate("text", x =  0.2, y =  0.66, label = "x",    color = "#aaffaa", size = 5,   fontface = "bold") +
+  coord_fixed(xlim = c(-0.5, 2.5), ylim = c(-0.4, 1.6)) +
+  theme_geo() + labs(title = "30°–60°–90°\nSides: x, x√3, 2x")
+
+p1 + p2 + p3
+```
+
+---
+
+## Practice: Determine Angles & Sides (8 problems)
+
+```{r practice-problems, fig.width=11, fig.height=5}
+# 1. Triangle 50-80-?
+prob1 <- ggplot() +
+  geom_polygon(data = data.frame(x=c(0,2,1.3),y=c(0,0,1.5)), aes(x,y),
+               fill=NA, color="white", linewidth=1.2) +
+  annotate("text",x=0.18,y=0.2,  label="50°",color="#f0c040",size=4) +
+  annotate("text",x=1.8, y=0.2,  label="80°",color="#f0c040",size=4) +
+  annotate("text",x=1.35,y=1.32, label="?",  color="#aaffaa",size=5) +
+  coord_fixed(xlim=c(-0.3,2.5),ylim=c(-0.3,1.8)) + theme_geo() + labs(title="1. Find missing angle")
+
+# 2. Right triangle 8-10-?
+prob2 <- ggplot() +
+  geom_polygon(data=data.frame(x=c(0,1.6,0),y=c(0,0,2)),aes(x,y),
+               fill=NA,color="white",linewidth=1.2) +
+  annotate("rect",xmin=0,xmax=0.15,ymin=0,ymax=0.15,fill=NA,color="white",linewidth=0.7) +
+  annotate("text",x=-0.2,y=1.0, label="10", color="#f0c040",size=4) +
+  annotate("text",x=0.8, y=-0.2,label="8",  color="#f0c040",size=4) +
+  annotate("text",x=1.0, y=1.1, label="?",  color="#aaffaa",size=5) +
+  coord_fixed(xlim=c(-0.4,2.0),ylim=c(-0.3,2.3)) + theme_geo() + labs(title="2. Find hypotenuse")
+
+# 3. Square ABCD with diagonal
+prob3 <- ggplot() +
+  geom_rect(aes(xmin=0,xmax=2,ymin=0,ymax=2),fill=NA,color="white",linewidth=1.2) +
+  geom_segment(aes(x=0,xend=2,y=2,yend=0),color="#f0c040",linewidth=1.2) +
+  annotate("text",x=-0.15,y=2.15,label="A",color="white",size=4,fontface="bold") +
+  annotate("text",x=2.15, y=2.15,label="B",color="white",size=4,fontface="bold") +
+  annotate("text",x=2.15, y=-0.15,label="C",color="white",size=4,fontface="bold") +
+  annotate("text",x=-0.15,y=-0.15,label="D",color="white",size=4,fontface="bold") +
+  annotate("text",x=1.0,  y=1.0,  label="side=7",color="white",size=3.5) +
+  annotate("text",x=1.25, y=1.4,  label="?",color="#aaffaa",size=5) +
+  coord_fixed(xlim=c(-0.4,2.5),ylim=c(-0.4,2.5)) + theme_geo() + labs(title="3. ABCD is a square, find diagonal")
+
+# 4. Triangle 60-x-x (isosceles), base=12
+prob4 <- ggplot() +
+  geom_polygon(data=data.frame(x=c(0,2.4,1.2),y=c(0,0,2)),aes(x,y),
+               fill=NA,color="white",linewidth=1.2) +
+  annotate("text",x=0.2, y=0.22,label="x°",color="#f0c040",size=4) +
+  annotate("text",x=2.2, y=0.22,label="x°",color="#f0c040",size=4) +
+  annotate("text",x=1.25,y=1.8, label="60°",color="#f0c040",size=4) +
+  annotate("text",x=1.2, y=-0.2,label="12", color="white",  size=4) +
+  coord_fixed(xlim=c(-0.3,2.8),ylim=c(-0.3,2.3)) + theme_geo() + labs(title="4. Find x and sides")
+
+library(patchwork)
+(prob1 + prob2) / (prob3 + prob4)
+```
+
+---
+
+## Congruent vs. Similar Triangles
+
+:::: {.columns}
+::: {.column width="50%"}
+### Congruent ≅
+```{r congruent}
+t1 <- data.frame(x = c(0,   1.5, 0.6), y = c(0, 0, 1.2))
+t2 <- data.frame(x = c(2.2, 3.7, 2.8), y = c(0, 0, 1.2))
+ggplot() +
+  geom_polygon(data=t1, aes(x,y), fill=NA, color="#f0c040", linewidth=1.5) +
+  geom_polygon(data=t2, aes(x,y), fill=NA, color="#f0c040", linewidth=1.5) +
+  annotate("text", x=0.7,  y=0.45, label="ABC", color="white", size=4.5) +
+  annotate("text", x=2.9,  y=0.45, label="DEF", color="white", size=4.5) +
+  annotate("text", x=1.85, y=0.6,  label="≅",   color="#f0c040", size=8) +
+  coord_fixed(xlim=c(-0.3,4.1),ylim=c(-0.3,1.6)) + theme_geo()
+```
+**Same size & shape** — all sides and all angles match
+:::
+::: {.column width="50%"}
+### Similar ~
+```{r similar}
+t1 <- data.frame(x = c(0, 1,   0.4), y = c(0, 0, 0.8))
+t2 <- data.frame(x = c(1.5, 3.5, 2.3), y = c(0, 0, 1.6))
+ggplot() +
+  geom_polygon(data=t1, aes(x,y), fill=NA, color="#7ecfff", linewidth=1.5) +
+  geom_polygon(data=t2, aes(x,y), fill=NA, color="#7ecfff", linewidth=1.5) +
+  annotate("text", x=1.85, y=0.55, label="~",     color="#7ecfff", size=8) +
+  annotate("text", x=0.45, y=0.3,  label="small", color="white",   size=3.5) +
+  annotate("text", x=2.6,  y=0.65, label="large", color="white",   size=3.5) +
+  coord_fixed(xlim=c(-0.3,4.1),ylim=c(-0.3,2.0)) + theme_geo()
+```
+**Same angles, proportional sides** — different size
+:::
+::::
+
+---
+
+## Similar Triangles: Proportional Sides
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r similar-proportional}
+ggplot() +
+  geom_polygon(data=data.frame(x=c(0,3,3),y=c(0,0,2.4)),aes(x,y),
+               fill=NA,color="white",linewidth=1.3) +
+  geom_polygon(data=data.frame(x=c(1.5,3,3),y=c(0,0,1.2)),aes(x,y),
+               fill=NA,color="#f0c040",linewidth=1.3) +
+  annotate("text",x=-0.15,y=0.0,  label="A",color="white",   size=5,fontface="bold") +
+  annotate("text",x= 3.15,y=0.0,  label="B",color="white",   size=5,fontface="bold") +
+  annotate("text",x= 3.15,y=2.4,  label="C",color="white",   size=5,fontface="bold") +
+  annotate("text",x= 1.35,y=0.15, label="D",color="#f0c040", size=5,fontface="bold") +
+  annotate("text",x= 3.15,y=1.2,  label="E",color="#f0c040", size=5,fontface="bold") +
+  annotate("text",x= 1.5, y=0.65, label="AE ∥ BD",color="#aaffaa",size=3.8) +
+  annotate("text",x= 1.5, y=-0.28,label="EC=40, ED=20, AE=10",color="gray70",size=3.5) +
+  coord_fixed(xlim=c(-0.5,3.8),ylim=c(-0.5,2.8)) + theme_geo()
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box" style="font-size:0.9em;">
+Similar triangles → sides in proportion:
+
+AE / BD = EC / (EC + ED)
+
+10 / BD = 40 / 60
+
+BD = 10 × 60 / 40
+
+<span class="formula">BD = **15**</span>
+</div>
+
+The ratio formula for similar triangles:
+
+$$\frac{A_1}{A_2} = \frac{B_1}{B_2} = \frac{C_1}{C_2}$$
+:::
+::::
+
+---
+
+## Proving Triangle Similarity & Congruence
+
+:::: {.columns}
+::: {.column width="50%"}
+### Similarity (\~)
+
+<div class="rule-box" style="font-size:0.88em;">
+① **AA — Two angles match**  
+If 2 angles of one △ equal 2 angles of another → similar
+
+② **SSS ratio — Equal side-ratios**  
+All 3 ratios of corresponding sides equal → similar
+
+③ **SAS ratio — Side–angle–side**  
+Same ratio on 2 sides + included angle equal → similar
+</div>
+:::
+::: {.column width="50%"}
+### Congruence (≅)
+
+<div class="rule-box" style="font-size:0.88em;">
+① **SSS — Three equal sides**  
+All 3 corresponding sides equal → congruent
+
+② **AAS / ASA — Two angles + one side**  
+Two corresponding angles and one side equal → congruent
+
+③ **SAS — Two sides + included angle**  
+Two sides and the angle between them equal → congruent
+</div>
+:::
+::::
+
+<div class="tip-box" style="margin-top:0.8em;">
+💡 Similarity needs only **angles** (AA is sufficient). Congruence also requires **size**.
+</div>
+
+---
+
+## Area & Perimeter of Triangles and Rectangles
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r area-triangle}
+ggplot() +
+  geom_polygon(data=data.frame(x=c(0,3,1),y=c(0,0,2.5)),aes(x,y),
+               fill="#2a2a3e",color="white",linewidth=1.3) +
+  geom_segment(aes(x=1,xend=1,y=0,yend=2.5),
+               color="#f0c040",linewidth=1,linetype="dashed") +
+  annotate("rect",xmin=0.85,xmax=1.0,ymin=0,ymax=0.15,
+           fill=NA,color="#f0c040",linewidth=0.7) +
+  annotate("text",x=1.2, y=1.25,label="h = 8",color="#f0c040",size=5) +
+  annotate("text",x=1.5, y=-0.25,label="b = 6", color="white",  size=5) +
+  annotate("text",x=1.5, y=1.0,
+           label="Area = ½bh\n= ½(6)(8) = 24",
+           color="#aaffaa",size=4.5) +
+  coord_fixed(xlim=c(-0.5,3.5),ylim=c(-0.5,3.0)) + theme_geo() +
+  labs(title="Triangle Area")
+```
+:::
+::: {.column width="50%"}
+```{r area-rectangle}
+ggplot() +
+  geom_rect(aes(xmin=0,xmax=3.2,ymin=0,ymax=2),
+            fill="#2a2a3e",color="white",linewidth=1.3) +
+  annotate("text",x=1.6,y=1.0, label="l × w",  color="#f0c040",size=6,fontface="bold") +
+  annotate("text",x=1.6,y=-0.3,label="w = 10",  color="white",  size=5) +
+  annotate("text",x=-0.35,y=1.0,label="l = 8",  color="white",  size=5,angle=90) +
+  annotate("text",x=1.6,y=2.35,
+           label="P = 2(8)+2(10) = 36 | A = 8×10 = 80",
+           color="#aaffaa",size=3.8) +
+  coord_fixed(xlim=c(-0.6,3.8),ylim=c(-0.5,2.6)) + theme_geo() +
+  labs(title="Rectangle Area & Perimeter")
+```
+:::
+::::
+
+---
+
+## Example 1 — Equilateral Triangle + Square
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r equilateral-square}
+s     <- 2
+h_tri <- s * sqrt(3) / 2
+
+ggplot() +
+  geom_rect(aes(xmin=0,xmax=s,ymin=0,ymax=s),
+            fill=NA,color="white",linewidth=1.4) +
+  geom_polygon(data=data.frame(x=c(0,s,s/2),y=c(0,0,-h_tri)),aes(x,y),
+               fill=NA,color="#f0c040",linewidth=1.4) +
+  annotate("text",x=s/2,y=s/2,   label="Area = 25", color="white",   size=5) +
+  annotate("text",x=s/2,y=-h_tri/2,label="Equilateral",color="#f0c040",size=4.5) +
+  annotate("text",x=s/2,y=s+0.2, label="side = √25 = 5",color="#aaffaa",size=4.5) +
+  coord_fixed(xlim=c(-0.5,2.5),ylim=c(-2.0,2.6)) + theme_geo() +
+  labs(title="Square (area 25) + Equilateral triangle")
+```
+:::
+::: {.column width="50%"}
+<div class="rule-box">
+**Step 1:** Square area = 25 → side = √25 = **5**
+
+**Step 2:** Equilateral → all sides = 5
+
+**Perimeter of triangle:**
+
+<span class="formula">P = 3 × 5 = **15**</span>
+</div>
+:::
+::::
+
+---
+
+## Volume = Base Area × Height
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r volume-box}
+ggplot() +
+  # front face
+  geom_polygon(data=data.frame(x=c(0,2,2,0),y=c(0,0,1.5,1.5)),aes(x,y),
+               fill="#2a3a4a",color="white",linewidth=1.2) +
+  # top face
+  geom_polygon(data=data.frame(x=c(0,2,2.7,0.7),y=c(1.5,1.5,2.1,2.1)),aes(x,y),
+               fill="#2a4a3a",color="white",linewidth=1.2) +
+  # right face
+  geom_polygon(data=data.frame(x=c(2,2.7,2.7,2),y=c(0,0.6,2.1,1.5)),aes(x,y),
+               fill="#3a2a4a",color="white",linewidth=1.2) +
+  annotate("text",x=1.0, y=0.75,label="l × w",  color="#f0c040",size=5,fontface="bold") +
+  annotate("text",x=2.6, y=1.1, label="h",       color="#aaffaa",size=5,fontface="bold") +
+  annotate("text",x=1.0, y=-0.2,label="w",        color="white",  size=4) +
+  annotate("text",x=-0.3,y=0.75,label="l",        color="white",  size=5,angle=90) +
+  annotate("text",x=1.35,y=2.5,
+           label="Volume = (l × w) × h",
+           color="#f0c040",size=4.2,fontface="bold") +
+  coord_fixed(xlim=c(-0.6,3.2),ylim=c(-0.5,2.8)) + theme_geo() +
+  labs(title="Rectangular Prism (Box)")
+```
+:::
+::: {.column width="45%"}
+<div class="rule-box">
+**Universal formula:**
+
+<span class="formula">V = Base Area × h</span>
+
+**For a box:**
+
+<span class="formula">V = l × w × h</span>
+
+Think of stacking *h* identical 2D slices, each of area l × w.
+</div>
+:::
+::::
+
+---
+
+## Example 3 — Cubes in a Box
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r cubes-in-box}
+ggplot() +
+  geom_polygon(data=data.frame(x=c(0,3,3,0),y=c(0,0,2,2)),aes(x,y),
+               fill="#1a2a3a",color="white",linewidth=1.3) +
+  geom_polygon(data=data.frame(x=c(0,1,4,3),y=c(2,3.2,3.2,2)),aes(x,y),
+               fill="#1a3a2a",color="white",linewidth=1.3) +
+  geom_polygon(data=data.frame(x=c(3,4,4,3),y=c(0,1.2,3.2,2)),aes(x,y),
+               fill="#2a1a3a",color="white",linewidth=1.3) +
+  annotate("text",x=1.5, y=-0.25,label="12 m", color="white",size=5) +
+  annotate("text",x=3.7, y=0.6,  label="8 m",  color="white",size=5,angle=56) +
+  annotate("text",x=2.3, y=2.75, label="10 m", color="white",size=5) +
+  coord_fixed(xlim=c(-0.5,4.5),ylim=c(-0.5,3.8)) + theme_geo() +
+  labs(title="Box: 10 m × 12 m × 8 m")
+```
+:::
+::: {.column width="45%"}
+**Small cubes with side = 2 m. How many fit?**
+
+<div class="rule-box">
+**Volume of box:**
+
+V = 10 × 12 × 8 = **960 m³**
+
+**Volume of one cube:**
+
+V = 2³ = **8 m³**
+
+**Number of cubes:**
+
+960 ÷ 8 = <span class="formula">**120 cubes**</span>
+</div>
+:::
+::::
+
+---
+
+## Key Formulas Summary
+
+| Concept | Formula |
+|---|---|
+| Straight line | angles sum to **180°** |
+| Triangle interior | a + b + c = **180°** |
+| Quadrilateral interior | a + b + c + d = **360°** |
+| Pythagorean Theorem | **a² + b² = c²** |
+| 45–45–90 sides | x, x, **x√2** |
+| 30–60–90 sides | x, x√3, **2x** |
+| Triangle area | **½ × base × height** |
+| Rectangle area | **l × w** |
+| Rectangle perimeter | **2l + 2w** |
+| Volume (any prism) | **Base area × height** |
+
+<div class="tip-box" style="text-align:center; margin-top:1em; font-size:1.1em;">
+🎓 Good luck on the SAT!
+</div>
